@@ -1,0 +1,138 @@
+# ============================================================
+# Multilingual file for the Pyroscope TOS 7 Docker application.
+# File name MUST be: pyroscope.lang
+# 26 languages per guide 8.5.1. Sections not translated are filled
+# with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# ============================================================
+
+
+[zh-cn]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope 是在您的 TerraMaster NAS 单个容器中运行的持续性能分析数据库，提供配置文件摄取、查询和火焰图 Web 界面，基于官方 grafana/pyroscope Docker Hub 镜像打包（AGPL-3.0）。无需外部数据库或对象存储；性能分析数据保存在应用数据文件夹中并保留 31 天。需要性能分析 SDK、Grafana Alloy 或类似代理将数据发送进来。没有身份验证：任何能访问此端口的人都可以通过未加密的 HTTP 读取和摄取性能分析数据，因此仅在可信局域网中使用，切勿暴露到互联网。首次下载约 50 MB。"
+
+[zh-hk]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope 是在您的 TerraMaster NAS 單個容器中運行的持續效能分析資料庫，提供設定檔攝取、查詢和火焰圖 Web 介面，基於官方 grafana/pyroscope Docker Hub 映像打包（AGPL-3.0）。無需外部資料庫或物件儲存；效能分析資料保存在應用程式資料夾中並保留 31 天。需要效能分析 SDK、Grafana Alloy 或類似代理將資料傳送進來。沒有身份驗證：任何能存取此連接埠的人都可以透過未加密的 HTTP 讀取和攝取效能分析資料，因此僅在可信區域網路中使用，切勿暴露到網際網路。首次下載約 50 MB。"
+
+[en-us]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope is a continuous profiling database with profile ingestion, queries and a flame-graph web UI in a single container on your TerraMaster NAS, packaged from the official grafana/pyroscope Docker Hub image (AGPL-3.0). No external database or object storage is needed; profiles stay in the app data folder and are kept for 31 days. A profiling SDK, Grafana Alloy or a similar agent is needed to send profiles in. There is no authentication: anyone who can reach this port can read and ingest profiles over unencrypted HTTP, so use it only on a trusted LAN and never expose it to the internet. First download about 50 MB."
+
+[ko-kr]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope는 TerraMaster NAS의 단일 컨테이너에서 실행되는 지속 프로파일링 데이터베이스로 프로파일 수집, 쿼리, 플레임 그래프 웹 UI를 제공하며 공식 grafana/pyroscope Docker Hub 이미지(AGPL-3.0)로 패키징되었습니다. 외부 데이터베이스나 오브젝트 스토리지가 필요 없으며 프로파일은 앱 데이터 폴더에 저장되어 31일 동안 보관됩니다. 프로파일을 보내려면 프로파일링 SDK, Grafana Alloy 같은 에이전트가 필요합니다. 인증이 없습니다. 이 포트에 접근할 수 있는 누구나 암호화되지 않은 HTTP로 프로파일을 읽고 수집할 수 있으므로 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마세요. 첫 다운로드 약 50 MB."
+
+[ja-jp]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope は TerraMaster NAS の単一コンテナで動作する継続プロファイリングデータベースで、プロファイル取り込み・クエリ・フレームグラフ Web UI を備え、公式 grafana/pyroscope Docker Hub イメージ（AGPL-3.0）からパッケージングされています。外部データベースやオブジェクトストレージは不要で、プロファイルはアプリデータフォルダに保存され31日間保持されます。プロファイルを送るにはプロファイリング SDK、Grafana Alloy などのエージェントが別途必要です。認証はありません。このポートに到達できる人は誰でも暗号化なしの HTTP でプロファイルの読み取り・取り込みができるため、信頼できる LAN のみで使い、インターネットに公開しないでください。初回ダウンロード約 50 MB。"
+
+[de-de]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope ist eine Datenbank für kontinuierliches Profiling mit Profil-Ingestion, Abfragen und Flame-Graph-Weboberfläche in einem einzigen Container auf Ihrem TerraMaster NAS, gepackt aus dem offiziellen grafana/pyroscope Docker Hub Image (AGPL-3.0). Keine externe Datenbank oder Objektspeicherung nötig; Profile bleiben im App-Datenordner und werden 31 Tage aufbewahrt. Ein Profiling-SDK, Grafana Alloy oder ein ähnlicher Agent ist nötig, um Profile einzusenden. Es gibt keine Authentifizierung: Jeder, der diesen Port erreichen kann, kann Profile über unverschlüsseltes HTTP lesen und einsenden, nutzen Sie es daher nur im vertrauenswürdigen LAN und stellen Sie es niemals ins Internet. Erster Download ca. 50 MB."
+
+[fr-fr]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope est une base de données de profilage continu avec ingestion de profils, requêtes et interface web en graphe de flamme dans un seul conteneur sur votre NAS TerraMaster, emballée depuis l'image officielle grafana/pyroscope de Docker Hub (AGPL-3.0). Aucune base de données externe ni stockage objet n'est nécessaire ; les profils restent dans le dossier de données de l'application et sont conservés 31 jours. Un SDK de profilage, Grafana Alloy ou un agent similaire est nécessaire pour envoyer les profils. Il n'y a aucune authentification : quiconque peut atteindre ce port peut lire et ingérer des profils en HTTP non chiffré, utilisez-la donc uniquement sur un LAN de confiance et ne l'exposez jamais à internet. Premier téléchargement environ 50 Mo."
+
+[it-it]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope è un database di profilazione continua con ingestione di profili, query e interfaccia web a flame graph in un singolo container sul tuo NAS TerraMaster, pacchettizzato dall'immagine ufficiale grafana/pyroscope di Docker Hub (AGPL-3.0). Nessun database esterno o storage a oggetti è necessario; i profili restano nella cartella dati dell'app e vengono conservati per 31 giorni. Per inviare i profili serve un SDK di profilazione, Grafana Alloy o un agente simile. Non c'è autenticazione: chiunque possa raggiungere questa porta può leggere e ingerire profili tramite HTTP non cifrato, quindi usala solo su una LAN fidata e non esporla mai a internet. Primo download circa 50 MB."
+
+[es-es]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope es una base de datos de perfilado continuo con ingesta de perfiles, consultas e interfaz web de gráfico de llamas en un solo contenedor en tu NAS TerraMaster, empaquetada desde la imagen oficial grafana/pyroscope de Docker Hub (AGPL-3.0). No se necesita base de datos externa ni almacenamiento de objetos; los perfiles permanecen en la carpeta de datos de la app y se conservan durante 31 días. Se necesita un SDK de perfilado, Grafana Alloy o un agente similar para enviar los perfiles. No hay autenticación: cualquiera que pueda llegar a este puerto puede leer e ingerir perfiles por HTTP sin cifrar, así que úsala solo en una LAN de confianza y nunca la expongas a internet. Primera descarga unos 50 MB."
+
+[hu-hu]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "A Grafana Pyroscope folyamatos profilozó adatbázis profilbefogadással, lekérdezésekkel és lánggráf webes felülettel, egyetlen konténerben a TerraMaster NAS-on, a hivatalos grafana/pyroscope Docker Hub képből csomagolva (AGPL-3.0). Nincs szükség külső adatbázisra vagy objektumtárolóra; a profilok az alkalmazás adatkönyvtárában maradnak és 31 napig őrződnek meg. A profilok beküldéséhez profilozó SDK, Grafana Alloy vagy hasonló ügynök szükséges. Nincs hitelesítés: bárki, aki eléri ezt a portot, titkosítatlan HTTP-n keresztül olvashat és küldhet be profilokat, ezért csak megbízható LAN-on használja, és soha ne tegye ki az internetre. Első letöltés kb. 50 MB."
+
+[pl-pl]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope to baza danych ciągłego profilowania z przyjmowaniem profili, zapytaniami i interfejsem webowym wykresu płomieni w jednym kontenerze na Twoim NAS-ie TerraMaster, spakowana z oficjalnego obrazu grafana/pyroscope z Docker Hub (AGPL-3.0). Zewnętrzna baza danych ani magazyn obiektów nie są potrzebne; profile pozostają w folderze danych aplikacji i są przechowywane przez 31 dni. Do wysyłania profili potrzebne jest SDK profilujące, Grafana Alloy lub podobny agent. Nie ma uwierzytelniania: każdy, kto może połączyć się z tym portem, może czytać i przyjmować profile przez niezaszyfrowane HTTP, więc używaj jej tylko w zaufanej sieci LAN i nigdy nie wystawiaj do internetu. Pierwsze pobranie ok. 50 MB."
+
+[tr-tr]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope, TerraMaster NAS'ınızda tek bir kapsayıcıda profil alımı, sorgular ve alev grafiği web arayüzü sunan sürekli profilleme veritabanıdır; resmi grafana/pyroscope Docker Hub görüntüsünden paketlenmiştir (AGPL-3.0). Harici veritabanı veya nesne depolama gerekmez; profiller uygulama veri klasöründe kalır ve 31 gün saklanır. Profil göndermek için profilleme SDK'sı, Grafana Alloy veya benzeri bir aracı gerekir. Kimlik doğrulama yoktur: bu bağlantı noktasına ulaşabilen herkes şifresiz HTTP üzerinden profilleri okuyabilir ve gönderebilir, bu yüzden yalnızca güvenilir LAN'da kullanın ve asla internete açmayın. İlk indirme yaklaşık 50 MB."
+
+[ru-ru]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope — база данных непрерывного профилирования с приёмом профилей, запросами и веб-интерфейсом флейм-графов в одном контейнере на вашем NAS TerraMaster, упакованная из официального образа grafana/pyroscope с Docker Hub (AGPL-3.0). Внешняя база данных или объектное хранилище не нужны; профили остаются в папке данных приложения и хранятся 31 день. Для отправки профилей нужен SDK профилирования, Grafana Alloy или похожий агент. Аутентификации нет: любой, кто может достичь этого порта, может читать и принимать профили по нешифрованному HTTP, поэтому используйте только в доверенной локальной сети и никогда не выставляйте в интернет. Первая загрузка около 50 МБ."
+
+[pt-pt]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "O Grafana Pyroscope é uma base de dados de perfilagem contínua com ingestão de perfis, consultas e interface web de gráfico de chamas num único contentor no seu NAS TerraMaster, empacotada a partir da imagem oficial grafana/pyroscope do Docker Hub (AGPL-3.0). Não é necessária base de dados externa nem armazenamento de objetos; os perfis ficam na pasta de dados da aplicação e são mantidos durante 31 dias. É necessário um SDK de perfilagem, Grafana Alloy ou um agente semelhante para enviar perfis. Não há autenticação: qualquer pessoa que consiga alcançar esta porta pode ler e ingerir perfis por HTTP não cifrado, por isso use-a apenas numa LAN de confiança e nunca a exponha à internet. Primeira transferência cerca de 50 MB."
+
+[cs-cz]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope je databáze průběžného profilování s příjmem profilů, dotazy a webovým rozhraním plamenového grafu v jediném kontejneru na vašem NAS TerraMaster, zabalená z oficiálního obrazu grafana/pyroscope z Docker Hub (AGPL-3.0). Není potřeba žádná externí databáze ani objektové úložiště; profily zůstávají ve složce dat aplikace a uchovávají se 31 dní. K odesílání profilů je potřeba profilovací SDK, Grafana Alloy nebo podobný agent. Neexistuje žádné ověřování: kdokoli, kdo se dostane na tento port, může číst a přijímat profily přes nešifrované HTTP, proto ji používejte pouze v důvěryhodné síti LAN a nikdy ji nevystavujte internetu. První stažení asi 50 MB."
+
+[da-dk]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope er en database til kontinuerlig profilering med profilindtagelse, forespørgsler og flammegraf-webgrænseflade i en enkelt container på din TerraMaster NAS, pakket fra det officielle grafana/pyroscope Docker Hub-image (AGPL-3.0). Ingen ekstern database eller objektlagring er nødvendig; profiler bliver i appens datamappe og opbevares i 31 dage. Et profilerings-SDK, Grafana Alloy eller en lignende agent er nødvendig for at sende profiler ind. Der er ingen godkendelse: enhver, der kan nå denne port, kan læse og indtage profiler over ukrypteret HTTP, så brug den kun på et betroet LAN og eksponer den aldrig for internettet. Første download ca. 50 MB."
+
+[nl-nl]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope is een database voor continue profilering met profielinname, query's en een vlamgrafiek-webinterface in één container op uw TerraMaster NAS, verpakt vanuit de officiële grafana/pyroscope Docker Hub-image (AGPL-3.0). Geen externe database of objectopslag nodig; profielen blijven in de app-datamap en worden 31 dagen bewaard. Een profilerings-SDK, Grafana Alloy of een vergelijkbare agent is nodig om profielen in te sturen. Er is geen authenticatie: iedereen die deze poort kan bereiken, kan profielen lezen en insturen via onversleuteld HTTP, gebruik het dus alleen op een vertrouwd LAN en stel het nooit bloot aan internet. Eerste download ongeveer 50 MB."
+
+[nb-no]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope er en database for kontinuerlig profilering med profilinntak, spørringer og flammegraf-webgrensesnitt i én enkelt container på din TerraMaster NAS, pakket fra det offisielle grafana/pyroscope Docker Hub-bildet (AGPL-3.0). Ingen ekstern database eller objektlagring er nødvendig; profiler blir i appens datamappe og oppbevares i 31 dager. Et profilerings-SDK, Grafana Alloy eller en lignende agent er nødvendig for å sende inn profiler. Det er ingen autentisering: alle som kan nå denne porten, kan lese og sende inn profiler over ukryptert HTTP, så bruk den kun på et betrodd LAN og eksponer den aldri for internett. Første nedlasting ca. 50 MB."
+
+[sv-se]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope är en databas för kontinuerlig profilering med profilintag, frågor och flamgraf-webbgränssnitt i en enda container på din TerraMaster NAS, paketerad från den officiella grafana/pyroscope Docker Hub-avbildningen (AGPL-3.0). Ingen extern databas eller objektlagring behövs; profiler stannar i appens datamapp och sparas i 31 dagar. Ett profilerings-SDK, Grafana Alloy eller en liknande agent behövs för att skicka in profiler. Det finns ingen autentisering: alla som kan nå den här porten kan läsa och skicka in profiler över okrypterad HTTP, så använd den bara på ett betrott LAN och exponera den aldrig mot internet. Första nedladdning ca 50 MB."
+
+[el-gr]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Το Grafana Pyroscope είναι μια βάση δεδομένων συνεχούς προφίλ με λήψη προφίλ, ερωτήματα και διεπαφή ιστού γραφήματος φλόγας σε ένα μόνο κοντέινερ στο TerraMaster NAS σας, συσκευασμένη από την επίσημη εικόνα grafana/pyroscope του Docker Hub (AGPL-3.0). Δεν χρειάζεται εξωτερική βάση δεδομένων ή αποθήκευση αντικειμένων· τα προφίλ παραμένουν στον φάκελο δεδομένων της εφαρμογής και διατηρούνται για 31 ημέρες. Για την αποστολή προφίλ χρειάζεται SDK προφίλ, Grafana Alloy ή παρόμοιος πράκτορας. Δεν υπάρχει έλεγχος ταυτότητας: όποιος μπορεί να φτάσει σε αυτή τη θύρα μπορεί να διαβάσει και να στείλει προφίλ μέσω μη κρυπτογραφημένου HTTP, γι' αυτό χρησιμοποιήστε την μόνο σε αξιόπιστο LAN και μην την εκθέτετε ποτέ στο διαδίκτυο. Πρώτη λήψη περίπου 50 MB."
+
+[ro-ro]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope este o bază de date de profilare continuă cu preluare de profiluri, interogări și interfață web cu grafic flacără într-un singur container pe NAS-ul dvs. TerraMaster, împachetată din imaginea oficială grafana/pyroscope de pe Docker Hub (AGPL-3.0). Nu este nevoie de bază de date externă sau stocare de obiecte; profilurile rămân în folderul de date al aplicației și sunt păstrate 31 de zile. Pentru trimiterea profilurilor este necesar un SDK de profilare, Grafana Alloy sau un agent similar. Nu există autentificare: oricine poate ajunge la acest port poate citi și trimite profiluri prin HTTP necriptat, așa că folosiți-o doar într-un LAN de încredere și nu o expuneți niciodată la internet. Prima descărcare aproximativ 50 MB."
+
+[th-th]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope คือฐานข้อมูลการทำโปรไฟล์ต่อเนื่องที่มีการรับโปรไฟล์ การค้นหา และเว็บอินเทอร์เฟซกราฟเปลวไฟในคอนเทนเนอร์เดียวบน TerraMaster NAS ของคุณ แพ็กเกจจากอิมเมจ grafana/pyroscope อย่างเป็นทางการบน Docker Hub (AGPL-3.0) ไม่ต้องใช้ฐานข้อมูลภายนอกหรือที่เก็บอ็อบเจกต์ โปรไฟล์จะอยู่ในโฟลเดอร์ข้อมูลของแอปและเก็บไว้ 31 วัน ต้องใช้ SDK สำหรับการทำโปรไฟล์ Grafana Alloy หรือเอเจนต์ที่คล้ายกันเพื่อส่งโปรไฟล์เข้ามา ไม่มีการยืนยันตัวตน ใครก็ตามที่เข้าถึงพอร์ตนี้สามารถอ่านและส่งโปรไฟล์ผ่าน HTTP ที่ไม่เข้ารหัสได้ ดังนั้นใช้เฉพาะใน LAN ที่เชื่อถือได้และอย่าเปิดเผยสู่อินเทอร์เน็ต ดาวน์โหลดครั้งแรกประมาณ 50 MB"
+
+[vi-vn]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope là cơ sở dữ liệu lập hồ sơ liên tục với khả năng tiếp nhận hồ sơ, truy vấn và giao diện web biểu đồ ngọn lửa trong một vùng chứa duy nhất trên NAS TerraMaster của bạn, được đóng gói từ hình ảnh grafana/pyroscope chính thức trên Docker Hub (AGPL-3.0). Không cần cơ sở dữ liệu bên ngoài hoặc lưu trữ đối tượng; hồ sơ nằm trong thư mục dữ liệu của ứng dụng và được giữ trong 31 ngày. Cần SDK lập hồ sơ, Grafana Alloy hoặc tác nhân tương tự để gửi hồ sơ vào. Không có xác thực: bất kỳ ai có thể truy cập cổng này đều có thể đọc và gửi hồ sơ qua HTTP không mã hóa, vì vậy chỉ sử dụng trên LAN đáng tin cậy và không bao giờ đưa ra internet. Tải xuống lần đầu khoảng 50 MB."
+
+[id-id]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope adalah basis data pemrofilan berkelanjutan dengan penyerapan profil, kueri, dan antarmuka web grafik api dalam satu kontainer di NAS TerraMaster Anda, dikemas dari citra resmi grafana/pyroscope di Docker Hub (AGPL-3.0). Tidak perlu basis data eksternal atau penyimpanan objek; profil tetap di folder data aplikasi dan disimpan selama 31 hari. SDK pemrofilan, Grafana Alloy, atau agen serupa diperlukan untuk mengirim profil. Tidak ada autentikasi: siapa pun yang dapat mencapai port ini dapat membaca dan mengirim profil melalui HTTP tanpa enkripsi, jadi gunakan hanya di LAN tepercaya dan jangan pernah mengeksposnya ke internet. Unduhan pertama sekitar 50 MB."
+
+[ar-sa]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope هي قاعدة بيانات للتنميط المستمر مع استيعاب الملفات الشخصية والاستعلامات وواجهة ويب لرسم اللهب في حاوية واحدة على NAS TerraMaster الخاص بك، معبأة من صورة grafana/pyroscope الرسمية على Docker Hub (AGPL-3.0). لا حاجة لقاعدة بيانات خارجية أو تخزين كائنات؛ تبقى الملفات الشخصية في مجلد بيانات التطبيق ويتم الاحتفاظ بها لمدة 31 يومًا. يلزم SDK للتنميط أو Grafana Alloy أو وكيل مشابه لإرسال الملفات الشخصية. لا توجد مصادقة: يمكن لأي شخص يصل إلى هذا المنفذ قراءة الملفات الشخصية واستيعابها عبر HTTP غير مشفر، لذا استخدمها فقط على شبكة LAN موثوقة ولا تعرضها أبدًا للإنترنت. التنزيل الأول حوالي 50 ميغابايت."
+
+[he-il]
+name = "Pyroscope"
+auth = "__PUBLISHER__"
+descript = "Grafana Pyroscope היא מסד נתונים לפרופיילינג רציף עם קליטת פרופילים, שאילתות וממשק אינטרנט של גרף להבה במכולה אחת ב-NAS TerraMaster שלך, ארוזה מהתמונה הרשמית grafana/pyroscope ב-Docker Hub (AGPL-3.0). אין צורך במסד נתונים חיצוני או באחסון אובייקטים; הפרופילים נשארים בתיקיית נתוני האפליקציה ונשמרים 31 יום. נדרש SDK לפרופיילינג, Grafana Alloy או סוכן דומה כדי לשלוח פרופילים. אין אימות: כל מי שיכול להגיע לפורט זה יכול לקרוא ולקלוט פרופילים דרך HTTP לא מוצפן, לכן השתמש בה רק ב-LAN מהימן ולעולם אל תחשוף אותה לאינטרנט. הורדה ראשונה כ-50 MB."

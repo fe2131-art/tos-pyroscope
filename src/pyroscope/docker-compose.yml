@@ -1,0 +1,125 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Official Grafana Pyroscope image
+    # (grafana/pyroscope on Docker Hub),
+    # version-pinned to the 2.5.1 tag for amd64
+    # and arm64 (verified from the registry
+    # index), not latest. Pyroscope is a
+    # continuous profiling database: profile
+    # ingestion, query APIs and the flame-graph
+    # web UI are all served from this one HTTP
+    # port by the single-binary (target=all)
+    # process in a single container. No external
+    # database or object storage is needed: the
+    # filesystem storage backend, the metastore
+    # and its raft WAL all live under /data,
+    # which is the TOS data folder below
+    # (verified live). This is the AGPL-3.0
+    # open-source Pyroscope, not Grafana Cloud.
+    image: grafana/pyroscope:2.5.1
+    container_name: __APP_ID__
+    restart: unless-stopped
+    volumes:
+      # The TOS data folder is Pyroscope's data
+      # directory (/data): profile blocks
+      # (v2/shared), the metastore and raft WAL
+      # (v2/metastore) and compaction scratch
+      # space live here. An empty folder is
+      # safe: first start creates the layout
+      # (verified live). Keep the folder
+      # private: profiles can reveal code paths
+      # and labels of the profiled services.
+      - /Volume1/DockerAppData/__APP_ID__/data:/data
+    # HTTP port only (4040 inside the
+    # container, Pyroscope's own port): profile
+    # ingestion (/ingest and the push API),
+    # queries and the web UI are all served
+    # from this one port. The gRPC (9095),
+    # memberlist gossip (7946), metastore raft
+    # (9099) and embedded-Grafana (4041)
+    # sockets are internal to the single
+    # process and are not published, so this
+    # is a single-node deployment. A profiling
+    # SDK, Grafana Alloy or a similar agent is
+    # needed to send profiles in (see the
+    # .lang, disclosed in all 26 languages).
+    ports:
+      - "18214:4040"
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+    # user: "0:0" is DELIBERATE, same shape as
+    # Loki / Prometheus. The image runs as
+    # uid 10001 by design and its entrypoint is
+    # the pyroscope binary itself -- there is
+    # no setup step that chowns /data. A TOS
+    # data folder created root-owned would
+    # therefore make the storage unwritable
+    # and the container would fail on first
+    # boot. Running as root only affects file
+    # ownership inside the mounted data
+    # folder.
+    user: "0:0"
+    # The first flag repeats the image Cmd
+    # exactly (-config.file=/etc/pyroscope/
+    # config.yaml, verified from the registry
+    # config blobs for both arches; the bundled
+    # file is the upstream example with every
+    # field at its default). The added flags
+    # are upstream-documented package choices:
+    # -usage-stats.enabled=false turns off the
+    # anonymous usage reporting to Grafana
+    # Labs, which the defaults leave enabled;
+    # the storage paths pin the filesystem
+    # backend, metastore, raft WAL, embedded
+    # Grafana data and compactor scratch space
+    # to absolute paths under the mounted TOS
+    # data folder instead of relying on the
+    # image working directory; and the three
+    # min-ready-duration=0 flags drop the
+    # rolling-update readiness waits, which
+    # upstream's own /ready message calls safe
+    # for local or single-instance setups
+    # (ready in seconds instead of ~90 s,
+    # verified live). Profile retention stays
+    # at the upstream default of 31 days
+    # (disclosed in the .lang).
+    # No authentication is configured:
+    # multitenancy stays disabled (anonymous
+    # tenant) and the open-source server has
+    # no login to enable, so anyone who can
+    # reach this port can read and ingest
+    # profiles over plain HTTP -- trusted LAN
+    # only, never expose it to the internet
+    # (see the .lang, disclosed in all 26
+    # languages). No credential is packaged.
+    command:
+      - "-config.file=/etc/pyroscope/config.yaml"
+      - "-usage-stats.enabled=false"
+      - "-storage.filesystem.dir=/data/v2/shared"
+      - "-metastore.data-dir=/data/v2/metastore/data"
+      - "-metastore.raft.dir=/data/v2/metastore/raft"
+      - "-embedded-grafana.data-path=/data/__embedded_grafana/"
+      - "-compactor.data-dir=/data/compactor"
+      - "-metastore.min-ready-duration=0"
+      - "-ingester.min-ready-duration=0"
+      - "-segment-writer.min-ready-duration=0"
+    healthcheck:
+      # The image is distroless (no shell, curl
+      # or wget), but it ships profilecli, whose
+      # ready command checks the server's /ready
+      # endpoint and exits non-zero on failure.
+      # Verified live from a sidecar: exit 0
+      # against the running server, exit 1
+      # against a wrong port.
+      test: ["CMD", "/usr/bin/profilecli", "ready", "--url=http://127.0.0.1:4040"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+x-app-meta:
+  web:
+    port: 18214
+    protocol: http
