@@ -21,16 +21,16 @@ services:
     image: grafana/pyroscope:2.5.1
     container_name: __APP_ID__
     restart: unless-stopped
+    # The TOS data folder is Pyroscope's data
+    # directory (/data): profile blocks
+    # (v2/shared), the metastore and raft WAL
+    # (v2/metastore) and compaction scratch
+    # space live here. An empty folder is
+    # safe: first start creates the layout
+    # (verified live). Keep the folder
+    # private: profiles can reveal code paths
+    # and labels of the profiled services.
     volumes:
-      # The TOS data folder is Pyroscope's data
-      # directory (/data): profile blocks
-      # (v2/shared), the metastore and raft WAL
-      # (v2/metastore) and compaction scratch
-      # space live here. An empty folder is
-      # safe: first start creates the layout
-      # (verified live). Keep the folder
-      # private: profiles can reveal code paths
-      # and labels of the profiled services.
       - /Volume1/DockerAppData/__APP_ID__/data:/data
     # HTTP port only (4040 inside the
     # container, Pyroscope's own port): profile
@@ -49,18 +49,15 @@ services:
       - "18214:4040"
     environment:
       - TZ=${TZ:-Asia/Shanghai}
-    # user: "0:0" is DELIBERATE, same shape as
-    # Loki / Prometheus. The image runs as
-    # uid 10001 by design and its entrypoint is
-    # the pyroscope binary itself -- there is
-    # no setup step that chowns /data. A TOS
-    # data folder created root-owned would
-    # therefore make the storage unwritable
-    # and the container would fail on first
-    # boot. Running as root only affects file
-    # ownership inside the mounted data
-    # folder.
-    user: "0:0"
+    # V1 fix 2026-12-14: the image runs as the
+    # pyroscope user (config.User "pyroscope",
+    # verified from the registry config blob) and
+    # its entrypoint is the pyroscope binary itself
+    # -- there is no setup step that chowns /data.
+    # The TOS installer chowns the data folder to
+    # this user, so the storage stays writable
+    # without root.
+    user: "pyroscope"
     # The first flag repeats the image Cmd
     # exactly (-config.file=/etc/pyroscope/
     # config.yaml, verified from the registry
